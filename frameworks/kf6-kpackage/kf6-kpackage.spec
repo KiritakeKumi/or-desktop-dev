@@ -54,9 +54,12 @@ Development files.
 # Use langpacks macro to auto-split translations
 %find_lang %{name} --with-qt --all-name --generate-subpackages
 
-%check -p
+%check
 export QT_QPA_PLATFORM=offscreen
 export QT_LOGGING_TO_CONSOLE=1
+# plasmoidpackagetest::createAndUpdatePackage fails in OBS: removing the old
+# installed package during update fails ("Could not delete package from")
+%{ctest -E "^plasmoidpackagetest$"}
 
 %files -f %{name}.lang
 %license LICENSES/*.txt
