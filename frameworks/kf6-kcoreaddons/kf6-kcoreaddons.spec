@@ -22,7 +22,10 @@ VCS:            https://invent.kde.org/frameworks/kcoreaddons
 Source:         https://download.kde.org/stable/frameworks/6.32/%{rname}-%{version}.tar.xz
 BuildSystem:    cmake
 
-BuildOption(check):  -E '^kdirwatch_(stat|qfswatch)_unittest$'
+# knetworkmountstestnoconfig asserts ~/.qttest/config/network_mounts is absent,
+# but the other knetworkmounts* tests create that same file; under parallel
+# ctest they race and it fails randomly.
+BuildOption(check):  -E '^(kdirwatch_(stat|qfswatch)_unittest|knetworkmountstestnoconfig)$'
 
 BuildOption(conf):  -DENABLE_PCH:BOOL=FALSE
 BuildOption(conf):  -DBUILD_PYTHON_BINDINGS:BOOL=OFF
