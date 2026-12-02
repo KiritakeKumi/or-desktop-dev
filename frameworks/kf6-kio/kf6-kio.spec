@@ -114,7 +114,11 @@ Development files.
 %check
 export QT_QPA_PLATFORM=offscreen
 export QT_LOGGING_TO_CONSOLE=1
-dbus-run-session -- sh -c '%{ctest -E "^(kiocore-mimetypefinderjobtest|kiogui-openurljobtest|kiogui-commandlauncherjob_servicetest)$"}'
+# mimetypefinderjob/openurljob: need network; commandlauncherjob_service: env-dependent
+# The rest rely on KMountPoint (/proc/self/mountinfo) and the trash: in a chroot
+# build (pbuild --vm-type=chroot) mountinfo shows the host's mounts, so mount
+# lookup and trash location fail.
+dbus-run-session -- sh -c '%{ctest -E "^(kiocore-mimetypefinderjobtest|kiogui-openurljobtest|kiogui-commandlauncherjob_servicetest|kioworkers-testtrash|kiocore-kmountpointtest|kiocore-deleteortrashjobtest|kiocore-jobtest|kiocore-kfileitemtest|kiowidgets-dropjobtest|kiowidgets-fileundomanagertest|kiowidgets-kdirmodeltest|kiofilewidgets-kdirlistertest)$"}'
 
 %files -f %{name}.lang
 %license LICENSES/*
