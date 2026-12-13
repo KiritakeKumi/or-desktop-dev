@@ -21,13 +21,9 @@ BuildSystem:    cmake
 
 BuildOption(conf):  -DBUILD_TESTING=OFF
 
-BuildRequires:  cfitsio-devel
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
-BuildRequires:  libjpeg-turbo
-BuildRequires:  liblcms2-devel
-BuildRequires:  libpng-devel
-BuildRequires:  pkgconfig
-BuildRequires:  qt6-gui-private-devel >= %{qt6_version}
+BuildRequires:  qt6-qtbase-private-devel >= %{qt6_version}
+BuildRequires:  cmake(KDcrawQt6)
 BuildRequires:  cmake(KF6Baloo) >= %{kf6_version}
 BuildRequires:  cmake(KF6Crash) >= %{kf6_version}
 BuildRequires:  cmake(KF6DocTools) >= %{kf6_version}
@@ -35,7 +31,6 @@ BuildRequires:  cmake(KF6GuiAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6IconThemes) >= %{kf6_version}
 BuildRequires:  cmake(KF6ItemModels) >= %{kf6_version}
-BuildRequires:  cmake(KDcrawQt6)
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(KF6Notifications) >= %{kf6_version}
 BuildRequires:  cmake(KF6Parts) >= %{kf6_version}
@@ -54,21 +49,35 @@ BuildRequires:  cmake(Qt6Svg) >= %{qt6_version}
 BuildRequires:  cmake(Qt6SvgWidgets) >= %{qt6_version}
 BuildRequires:  cmake(Qt6WaylandClient) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
-BuildRequires:  pkgconfig(exiv2)
-BuildRequires:  cmake(kImageAnnotator-Qt6)
 BuildRequires:  cmake(kColorPicker-Qt6)
+BuildRequires:  cmake(kImageAnnotator-Qt6)
+BuildRequires:  pkgconfig(cfitsio)
+BuildRequires:  pkgconfig(exiv2)
+BuildRequires:  pkgconfig(lcms2)
+BuildRequires:  pkgconfig(libjpeg)
+BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(libtiff-4)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(x11)
+BuildRequires:  docbook-xsl
+BuildRequires:  docbook-dtds
+
+# Support for more image formats, e.g. jp2, tiff, webp, eps
+Recommends:     qt6-qtimageformats%{?_isa}
+Recommends:     kf6-kimageformats%{?_isa}
 
 %description
 Gwenview is an image viewer by KDE. It features a folder tree window and a file
 list window, providing navigation of file hierarchies.
 
-%files
-%license COPYING*
-%doc %lang(en) %{_kf6_htmldir}/en/gwenview/
+%install -a
+# Use langpacks macro to auto-split translations
+%find_lang %{name} --with-qt --all-name --with-html --generate-subpackages
+
+%files -f %{name}.lang
+%doc README.md
+%license COPYING
 %{_kf6_applicationsdir}/org.kde.gwenview.desktop
 %{_kf6_applicationsdir}/org.kde.gwenview_importer.desktop
 %{_kf6_appstreamdir}/org.kde.gwenview.appdata.xml
@@ -79,6 +88,7 @@ list window, providing navigation of file hierarchies.
 %{_kf6_libdir}/libgwenviewlib.so.*
 %dir %{_kf6_plugindir}/kf6/kfileitemaction
 %{_kf6_plugindir}/kf6/kfileitemaction/slideshowfileitemaction.so
+%dir %{_kf6_plugindir}/kf6/parts
 %{_kf6_plugindir}/kf6/parts/gvpart.so
 %{_kf6_sharedir}/gwenview/
 %dir %{_kf6_sharedir}/solid
