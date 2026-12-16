@@ -77,9 +77,7 @@ plain text and many image formats.
 
 %package        part
 Summary:        Okular KPart and document generators
-# lpr
 Recommends:     cups
-# ps2pdf, pdf2ps
 Recommends:     ghostscript
 
 %description    part

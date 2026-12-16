@@ -46,7 +46,6 @@ BuildRequires:  pkgconfig(zlib)
 BuildRequires:  docbook-xsl
 BuildRequires:  docbook-dtds
 
-# Command line tools used by the archive plugins
 Requires:       bzip2
 Requires:       gzip
 Requires:       unzip

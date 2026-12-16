@@ -42,6 +42,7 @@ BuildRequires:  cmake(KF6ItemModels) >= %{kf6_version}
 BuildRequires:  cmake(KF6JobWidgets) >= %{kf6_version}
 BuildRequires:  cmake(KF6KCMUtils) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
+BuildRequires:  cmake(KF6KirigamiPlatform) >= %{kf6_version}
 BuildRequires:  cmake(KF6KirigamiAddons)
 BuildRequires:  cmake(KF6NewStuff) >= %{kf6_version}
 BuildRequires:  cmake(KF6Notifications) >= %{kf6_version}
@@ -68,12 +69,9 @@ BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 BuildRequires:  pkgconfig(icu-i18n)
 BuildRequires:  pkgconfig(icu-uc)
 
-# Runtime QML dependencies of the applets
 Requires:       kf6-kitemmodels >= %{kf6_version}
 Requires:       kirigami-addons
-# Desktop cube effect
 Requires:       qt6-qtquick3d >= %{qt6_version}
-# QuickShare applet
 Recommends:     kf6-purpose >= %{kf6_version}
 
 Provides:       plasma-addons = %{version}-%{release}

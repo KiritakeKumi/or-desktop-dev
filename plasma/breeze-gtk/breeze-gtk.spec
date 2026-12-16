@@ -28,7 +28,6 @@ BuildRequires:  cmake >= 3.16
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
 BuildRequires:  python3
 BuildRequires:  sassc
-# render_assets.py reads the Breeze color schemes
 BuildRequires:  breeze-style >= %{_plasma6_bugfix}
 BuildRequires:  cmake(Breeze) >= %{_plasma6_bugfix}
 BuildRequires:  cmake(Qt6Core) >= %{qt6_version}

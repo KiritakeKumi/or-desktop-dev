@@ -20,6 +20,7 @@ BuildSystem:    cmake
 
 BuildRequires:  cmake >= 3.16
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
+BuildRequires:  cmake(Qt6Core)
 
 %description
 Ocean is the default sound theme of KDE Plasma. It provides the event and

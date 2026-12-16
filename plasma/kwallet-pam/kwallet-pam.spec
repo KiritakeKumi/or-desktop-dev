@@ -27,9 +27,7 @@ BuildRequires:  pkgconfig(libgcrypt)
 BuildRequires:  pkgconfig(pam)
 BuildRequires:  cmake(KF6Wallet) >= %{kf6_version}
 
-# pam_kwallet_init forwards the login environment to the wallet daemon via socat
 Requires:       socat
-# The PAM module is useless without the wallet service
 Requires:       kwalletd6 >= %{kf6_version}
 
 Provides:       pam-kwallet = %{version}-%{release}

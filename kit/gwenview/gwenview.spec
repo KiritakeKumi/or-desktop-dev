@@ -63,7 +63,6 @@ BuildRequires:  pkgconfig(x11)
 BuildRequires:  docbook-xsl
 BuildRequires:  docbook-dtds
 
-# Support for more image formats, e.g. jp2, tiff, webp, eps
 Recommends:     qt6-qtimageformats%{?_isa}
 Recommends:     kf6-kimageformats%{?_isa}
 

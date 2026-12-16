@@ -64,6 +64,8 @@ BuildRequires:  cmake(Qt6QuickTemplates2) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Test) >= %{qt6_version}
 BuildRequires:  cmake(Qt6WaylandClient) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
+BuildRequires:  docbook-xsl
+BuildRequires:  docbook-dtds
 BuildRequires:  pkgconfig(tesseract)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(xcb)
@@ -77,7 +79,6 @@ Requires:       kf6-kirigami >= %{kf6_version}
 Requires:       kf6-purpose >= %{kf6_version}
 Requires:       qt6-qtdeclarative >= %{qt6_version}
 Requires:       qt6-qtmultimedia >= %{qt6_version}
-# Animated tray icon uses WebP images
 Recommends:     qt6-qtimageformats >= %{qt6_version}
 
 %description

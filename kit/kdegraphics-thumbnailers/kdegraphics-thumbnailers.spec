@@ -32,7 +32,6 @@ BuildRequires:  cmake(KF6Archive) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(Qt6Gui) >= %{qt6_version}
 
-# gsthumbnail calls gs to render PostScript and PDF files
 Recommends:     ghostscript
 
 %description
